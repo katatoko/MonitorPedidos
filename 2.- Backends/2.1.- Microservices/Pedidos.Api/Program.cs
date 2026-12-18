@@ -1,23 +1,56 @@
+using Domain;
+using Domain.Seed;
+using Microsoft.EntityFrameworkCore;
+using Pedidos.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+string? cadenaConexion = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(cadenaConexion))
+{
+    throw new InvalidOperationException("Falta configurar ConnectionStrings:DefaultConnection en appsettings.json.");
+}
+
+ConfiguracionPedidos? configuracionPedidos = builder.Configuration
+    .GetSection("Pedidos")
+    .Get<ConfiguracionPedidos>();
+
+if (configuracionPedidos == null)
+{
+    configuracionPedidos = new ConfiguracionPedidos();
+}
+
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton(configuracionPedidos);
+
+builder.Services.AddDbContext<AppDbContext>(opciones =>
+{
+    opciones.UseSqlite(cadenaConexion);
+});
+
+builder.Services.AddScoped<UsuarioService>();
+builder.Services.AddScoped<PedidoService>();
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+//inicializa la base sqlite y siembra usuarios y pedidos iniciales al arrancar
+using (IServiceScope alcance = app.Services.CreateScope())
+{
+    AppDbContext contexto = alcance.ServiceProvider.GetRequiredService<AppDbContext>();
+    TimeProvider reloj = alcance.ServiceProvider.GetRequiredService<TimeProvider>();
+    await SeederDatosIniciales.InicializarAsync(contexto, reloj);
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
-app.UseHttpsRedirection();
-
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();
