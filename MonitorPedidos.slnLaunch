@@ -1,0 +1,16 @@
+[
+  {
+    "Name": "DesktopAppAll",
+    "Projects": [
+      {
+        "Path": "2.- Backends\\2.1.- Microservices\\Pedidos.Api\\Pedidos.Api.csproj",
+        "Action": "Start",
+        "DebugTarget": "http"
+      },
+      {
+        "Path": "1.- Frontends\\1.3.- DesktopApp\\DesktopApp\\DesktopApp.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
