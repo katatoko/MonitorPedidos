@@ -1,6 +1,7 @@
 using Domain;
 using Domain.Seed;
 using Microsoft.EntityFrameworkCore;
+using Pedidos.Api.BackgroundServices;
 using Pedidos.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,8 +21,18 @@ if (configuracionPedidos == null)
     configuracionPedidos = new ConfiguracionPedidos();
 }
 
+ConfiguracionSimulador? configuracionSimulador = builder.Configuration
+    .GetSection("Simulador")
+    .Get<ConfiguracionSimulador>();
+
+if (configuracionSimulador == null)
+{
+    configuracionSimulador = new ConfiguracionSimulador();
+}
+
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(configuracionPedidos);
+builder.Services.AddSingleton(configuracionSimulador);
 
 builder.Services.AddDbContext<AppDbContext>(opciones =>
 {
@@ -30,6 +41,8 @@ builder.Services.AddDbContext<AppDbContext>(opciones =>
 
 builder.Services.AddScoped<UsuarioService>();
 builder.Services.AddScoped<PedidoService>();
+builder.Services.AddScoped<SimuladorPedidosService>();
+builder.Services.AddHostedService<SimuladorPedidosHostedService>();
 
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
