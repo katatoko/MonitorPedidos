@@ -68,7 +68,7 @@ public partial class MonitorForm : Form
         {
             Text = "Cargando pedidos...",
             Location = new Point(12, 38),
-            Size = new Size(520, 22),
+            Size = new Size(420, 22),
             ForeColor = Color.DimGray
         };
 
@@ -83,36 +83,43 @@ public partial class MonitorForm : Form
         _btnTomar = new Button
         {
             Text = "Tomar pedido",
-            Size = new Size(135, 36),
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(540, 22)
+            Size = new Size(130, 36),
+            Margin = new Padding(6, 0, 0, 0)
         };
         _btnTomar.Click += BtnTomar_Click;
 
         _btnActualizar = new Button
         {
             Text = "Actualizar",
-            Size = new Size(110, 36),
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(685, 22)
+            Size = new Size(105, 36),
+            Margin = new Padding(6, 0, 0, 0)
         };
         _btnActualizar.Click += BtnActualizar_Click;
 
         _btnGenerarCarga = new Button
         {
             Text = "Generar 2000",
-            Size = new Size(130, 36),
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(805, 22)
+            Size = new Size(125, 36),
+            Margin = new Padding(6, 0, 0, 0)
         };
         _btnGenerarCarga.Click += BtnGenerarCarga_Click;
+
+        FlowLayoutPanel panelBotones = new FlowLayoutPanel
+        {
+            Dock = DockStyle.Right,
+            AutoSize = true,
+            FlowDirection = FlowDirection.LeftToRight,
+            WrapContents = false,
+            Padding = new Padding(0, 14, 4, 0)
+        };
+        panelBotones.Controls.Add(_btnTomar);
+        panelBotones.Controls.Add(_btnActualizar);
+        panelBotones.Controls.Add(_btnGenerarCarga);
 
         panelSuperior.Controls.Add(_lblUsuario);
         panelSuperior.Controls.Add(_lblEstadoConexion);
         panelSuperior.Controls.Add(_lblResumen);
-        panelSuperior.Controls.Add(_btnTomar);
-        panelSuperior.Controls.Add(_btnActualizar);
-        panelSuperior.Controls.Add(_btnGenerarCarga);
+        panelSuperior.Controls.Add(panelBotones);
 
         _grillaPedidos = CrearGrillaVirtual();
 
