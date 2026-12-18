@@ -148,4 +148,9 @@ public partial class SelectorUsuarioForm : Form
         DialogResult = DialogResult.OK;
         Close();
     }
+
+    private void SelectorUsuarioForm_Load(object sender, EventArgs e)
+    {
+
+    }
 }
